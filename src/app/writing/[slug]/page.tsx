@@ -1,3 +1,4 @@
+import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
 import { getContentBySlug, getContentSlugs } from "@/lib/content";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -58,14 +59,14 @@ export default async function WritingPost({
   if (!result) notFound();
 
   return (
-    <div className="mx-auto max-w-6xl px-6 pt-12 pb-20 flex justify-center gap-12">
+    <div className="mx-auto max-w-[1100px] px-6 pt-10 sm:px-10 pb-20 flex justify-center gap-12">
       <article className="w-full max-w-3xl min-w-0">
         <JsonLd data={blogPostingSchema(result.frontmatter, slug)} />
         <header className="mb-10">
-          <h1 className="text-[32px] font-semibold tracking-[-0.02em] leading-[1.2] mb-3">
+          <h1 className="t-title mb-3">
             {result.frontmatter.title}
           </h1>
-          <p className="text-[13px] font-mono text-muted-foreground/60">
+          <p className="t-mono text-muted-foreground">
             {typeof result.frontmatter.updated === "string" &&
             result.frontmatter.updated !== result.frontmatter.date
               ? `Published ${result.frontmatter.date} · Updated ${result.frontmatter.updated}`
@@ -77,12 +78,13 @@ export default async function WritingPost({
 
         <div className="prose-custom">{result.content}</div>
 
-        <footer className="mt-16 pt-8 border-t border-border flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-[13px]">
+        <footer className="t-small mt-16 pt-8 border-t border-border flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
           <Link
             href="/writing"
             className="text-muted-foreground hover:text-foreground transition-colors"
           >
-            ← Back to writing
+            <ArrowRightIcon className="arrow-back" />
+            Back to writing
           </Link>
           <nav className="flex items-center gap-5 text-muted-foreground">
             <a
@@ -115,14 +117,14 @@ export default async function WritingPost({
               rel="noopener noreferrer"
               className="hover:text-foreground transition-colors"
             >
-              Hop on a call ↗
+              Hop on a call<ArrowUpRightIcon className="arrow" />
             </a>
           </nav>
         </footer>
       </article>
 
       <aside className="hidden xl:block w-56 shrink-0">
-        <div className="sticky top-12 max-h-[calc(100vh-6rem)] overflow-y-auto">
+        <div className="sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto">
           <Toc items={result.toc} />
         </div>
       </aside>

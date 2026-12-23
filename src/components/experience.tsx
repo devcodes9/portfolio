@@ -1,47 +1,63 @@
+import { ArrowRightIcon } from "@/components/icons";
+import Link from "next/link";
 import { experience } from "@/data/experience";
 
-export function Experience() {
+const moreLink =
+  "t-label mt-6 inline-flex min-h-11 items-center text-foreground link-line";
+
+/** `compact` keeps one line per job (the home page); /about has the detail. */
+export function Experience({ compact = false }: { compact?: boolean }) {
   return (
     <section id="experience" className="pb-18">
-      <div className="flex flex-col border-t border-border">
+      <div className="flex flex-col">
         {experience.map((item) => (
           <article
             key={`${item.company}-${item.role}`}
-            className="grid gap-6 border-b border-border py-6 sm:grid-cols-[200px_1fr]"
+            className="ledger-row"
           >
-            <div className="space-y-2">
+            <div className="flex flex-col items-start gap-1">
               {item.url ? (
                 <a
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[14px] text-foreground underline underline-offset-[3px] decoration-border hover:text-[var(--accent-warm)] hover:decoration-[var(--accent-warm)]"
+                  className="t-body text-foreground link-line"
                 >
                   {item.company}
                 </a>
               ) : (
-                <p className="text-[14px] text-foreground">{item.company}</p>
+                <p className="t-body text-foreground">{item.company}</p>
               )}
-              <p className="text-[11px] font-mono uppercase tracking-[0.12em] text-muted-foreground">
+              <p className="t-label text-muted-foreground">
                 {item.period}
               </p>
-              <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
-                {item.type}
-              </p>
-              <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground/70">
-                {item.location}
-              </p>
+              {!compact && (
+                <>
+                  <p className="t-label text-muted-foreground">{item.type}</p>
+                  <p className="t-label text-muted-foreground">{item.location}</p>
+                </>
+              )}
             </div>
             <div>
-              <h3 className="text-[17px] font-semibold text-foreground">{item.role}</h3>
-              <p className="mt-1 text-[14px] text-foreground/90">{item.summary}</p>
-              <p className="mt-2 text-[14px] leading-[1.6] text-muted-foreground">
-                {item.impact}
-              </p>
+              <h3 className="t-heading text-foreground">{item.role}</h3>
+              <p className="t-body mt-1 text-foreground/85">{item.summary}</p>
+              {compact && item.result && (
+                <p className="t-body mt-2 font-semibold text-pretty text-foreground">{item.result}</p>
+              )}
+              {!compact && (
+                <p className="t-body mt-2 max-w-[72ch] text-pretty text-muted-foreground">
+                  {item.impact}
+                </p>
+              )}
             </div>
           </article>
         ))}
       </div>
+      {compact && (
+        <Link href="/about" className={moreLink}>
+          What I did in each role<ArrowRightIcon className="arrow" />
+        </Link>
+      )}
     </section>
   );
 }

@@ -15,7 +15,7 @@ export const hackathons: readonly Hackathon[] = [
     org: "PDEU",
     period: "2024",
     outcome: "Winner",
-    summary: "Won one of Gujarat's largest hackathons. 36-hour build, judged on craft and impact.",
+    summary: "Won one of Gujarat's largest hackathons with a 36-hour build.",
     pitchUrl: "https://www.youtube.com/watch?v=Rek1IgqjLfw&t=253s",
   },
   {
@@ -24,7 +24,7 @@ export const hackathons: readonly Hackathon[] = [
     org: "Shipmnts",
     period: "2024",
     outcome: "Winner",
-    summary: "Won the internal team hackathon at Shipmnts. Built and shipped in a single sprint with the platform team.",
+    summary: "Won the company's internal hackathon with the platform team.",
     pitchUrl: "https://youtu.be/cQOSwSpTh9Q",
   },
 ];

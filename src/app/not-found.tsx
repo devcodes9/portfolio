@@ -2,26 +2,13 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="max-w-3xl mx-auto px-6 pt-40 pb-20 text-center">
-      <h1 className="text-[28px] font-medium tracking-[-0.03em] mb-3">
-        404
-      </h1>
-      <p className="text-[15px] text-muted-foreground mb-8">
-        This page doesn't exist.
-      </p>
-      <div className="flex justify-center gap-4 text-[14px]">
-        <Link
-          href="/"
-          className="text-muted-foreground hover:text-foreground transition-colors"
-        >
-          Home
-        </Link>
-        <Link
-          href="/writing"
-          className="text-muted-foreground hover:text-foreground transition-colors"
-        >
-          Writing
-        </Link>
+    <div className="mx-auto max-w-[1100px] px-6 pt-16 pb-28 sm:px-10 sm:pt-24">
+      <h1 className="t-display">404</h1>
+      <p className="t-lead mt-5 text-foreground/85">This page doesn&apos;t exist, or it moved.</p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <Link href="/" className="btn btn-solid">Home</Link>
+        <Link href="/work" className="btn btn-line">Projects</Link>
+        <Link href="/writing" className="btn btn-line">Writing</Link>
       </div>
     </div>
   );

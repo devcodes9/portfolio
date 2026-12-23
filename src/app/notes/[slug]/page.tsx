@@ -1,3 +1,4 @@
+import { ArrowRightIcon } from "@/components/icons";
 import { getContentBySlug, getContentSlugs } from "@/lib/content";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -18,7 +19,7 @@ export async function generateMetadata({
   if (!result) return {};
 
   return {
-    title: `${result.frontmatter.title} · Dev Dalia`,
+    title: result.frontmatter.title,
     description: result.frontmatter.description,
   };
 }
@@ -34,12 +35,12 @@ export default async function NotePage({
   if (!result) notFound();
 
   return (
-    <article className="max-w-3xl mx-auto px-6 pt-12 pb-20">
+    <article className="mx-auto max-w-[1100px] px-6 pt-10 pb-20 sm:px-10 [&>*]:max-w-3xl">
       <header className="mb-10">
-        <h1 className="text-[32px] font-semibold tracking-[-0.02em] leading-[1.2] mb-3">
+        <h1 className="t-title mb-3">
           {result.frontmatter.title}
         </h1>
-        <p className="text-[13px] font-mono text-muted-foreground/60">
+        <p className="t-mono text-muted-foreground">
           {result.frontmatter.date}
         </p>
       </header>
@@ -49,9 +50,10 @@ export default async function NotePage({
       <footer className="mt-16 pt-8 border-t border-border">
         <Link
           href="/notes"
-          className="text-[14px] text-muted-foreground hover:text-foreground transition-colors"
+          className="t-mono text-muted-foreground hover:text-foreground transition-colors"
         >
-          ← Back to notes
+          <ArrowRightIcon className="arrow-back" />
+            Back to notes
         </Link>
       </footer>
     </article>

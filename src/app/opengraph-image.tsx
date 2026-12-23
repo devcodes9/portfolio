@@ -1,7 +1,6 @@
 import { ImageResponse } from "next/og";
-import { siteConfig } from "@/lib/config";
 
-export const alt = "Dev Dalia — AI Engineer";
+export const alt = "Dev Dalia, AI product engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -18,8 +17,6 @@ export default function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           backgroundColor: "#0b0b0c",
-          backgroundImage:
-            "radial-gradient(circle at 0% 0%, #1a1a1f 0%, #0b0b0c 55%)",
           padding: "72px 80px",
           fontFamily: "sans-serif",
         }}
@@ -58,22 +55,21 @@ export default function Image() {
               fontWeight: 500,
             }}
           >
-            {siteConfig.author.role}
+            AI product engineer
           </div>
         </div>
 
         <div
           style={{
             display: "flex",
-            fontSize: 23,
+            fontSize: 28,
             lineHeight: 1.4,
-            color: "#7c7c85",
+            color: "#9b9ba3",
             maxWidth: 1010,
           }}
         >
-          I build AI systems + full-stack SaaS: agent runtimes, retrieval
-          pipelines, orchestration, observability, payment + auth infra,
-          security, the whole product surface.
+          I build AI products end to end: the agent, the retrieval behind it, the
+          evals that show it works, and the billing, auth and interface around it.
         </div>
       </div>
     ),

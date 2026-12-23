@@ -69,8 +69,8 @@ export function Toc({ items }: { items: TocItem[] }) {
   if (items.length === 0) return null;
 
   return (
-    <nav ref={navRef} aria-label="Table of contents" className="text-[13px]">
-      <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground/60 mb-3">
+    <nav ref={navRef} aria-label="Table of contents" className="t-small">
+      <p className="t-label text-muted-foreground mb-3">
         On this page
       </p>
       <ul className="space-y-2 border-l border-border">
@@ -79,7 +79,7 @@ export function Toc({ items }: { items: TocItem[] }) {
             <a
               href={`#${item.id}`}
               className={cn(
-                "block -ml-px border-l border-transparent pl-3 leading-snug transition-colors",
+                "block -ml-px border-l border-transparent pl-3 transition-colors",
                 activeId === item.id
                   ? "border-foreground text-foreground"
                   : "text-muted-foreground hover:text-foreground"
@@ -98,11 +98,11 @@ export function Toc({ items }: { items: TocItem[] }) {
 export function TocMobile({ items }: { items: TocItem[] }) {
   if (items.length === 0) return null;
   return (
-    <details className="xl:hidden mb-10 rounded-lg border border-border px-4 py-3">
-      <summary className="cursor-pointer text-[14px] font-medium select-none">
+    <details className="xl:hidden mb-10 rounded-[4px] border border-border px-4 py-3">
+      <summary className="t-small cursor-pointer select-none">
         On this page
       </summary>
-      <ul className="mt-3 space-y-2 text-[14px]">
+      <ul className="t-small mt-3 space-y-2">
         {items.map((item) => (
           <li key={item.id} style={{ paddingLeft: item.depth === 3 ? 16 : 0 }}>
             <a

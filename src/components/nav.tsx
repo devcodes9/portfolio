@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { ThemeToggle } from "@/components/theme-toggle";
 import Link from "next/link";
 
@@ -19,7 +19,33 @@ function isActive(pathname: string, href: string) {
 
 export function Nav() {
   const pathname = usePathname() ?? "/";
+  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [pressed, setPressed] = useState<string | null>(null);
+
+  // The letter keys are real shortcuts: press W, P, O or A anywhere on the
+  // site to jump there. Ignored while typing, with a modifier held, and inside
+  // articles and notes, where a stray key should never leave the page.
+  useEffect(() => {
+    if (/^\/(writing|notes)\/./.test(pathname)) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))
+      ) {
+        return;
+      }
+      const link = links.find((l) => l.key === event.key.toUpperCase());
+      if (!link) return;
+      setPressed(link.key);
+      window.setTimeout(() => setPressed(null), 240);
+      router.push(link.href);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [router, pathname]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -31,24 +57,24 @@ export function Nav() {
   }, [menuOpen]);
 
   const linkClass =
-    "inline-flex min-h-11 items-center gap-2 pl-2 pr-3.5 py-2 text-[11px] font-mono uppercase tracking-[0.1em] text-foreground transition-colors hover:text-[var(--accent-warm)]";
+    "t-label inline-flex min-h-11 items-center gap-2 pl-2 pr-3.5 py-2 text-foreground transition-colors";
   const keyClass =
-    "inline-flex h-[22px] w-[22px] items-center justify-center rounded-[4px] border border-foreground text-[11px] font-semibold leading-none transition-colors";
+    "t-label font-medium leading-none nav-key inline-flex h-[22px] w-[22px] items-center justify-center rounded-[4px] border border-foreground";
   const activeLabelClass = "underline underline-offset-[3px] decoration-foreground";
 
   return (
-    <header className="mx-auto max-w-[1100px] px-6 pt-7 sm:px-10">
+    <header className="site-header sticky -top-7 z-40 mx-auto max-w-[1100px] px-6 pt-7 sm:px-10">
       <nav className="flex items-center border-y border-foreground py-1.5">
         {/* Brand / home link (visible on all viewports) — DD monogram chip.
             Fills only when home is the current page, so "filled = current page"
             stays the single, unambiguous active-state signal across the nav. */}
         <Link
           href="/"
-          aria-label="Dev Dalia — home"
+          aria-label="Dev Dalia, home"
           aria-current={isActive(pathname, "/") ? "page" : undefined}
           className="inline-flex min-h-11 items-center px-2 py-2"
         >
-          <span className="inline-flex h-[22px] items-center justify-center rounded-[4px] bg-foreground px-1.5 font-mono text-[11px] font-bold leading-none tracking-[0.06em] text-background">
+          <span className="t-label font-medium leading-none inline-flex h-[22px] items-center justify-center rounded-[4px] bg-foreground px-1.5 text-background">
             DD
           </span>
         </Link>
@@ -62,9 +88,17 @@ export function Nav() {
                 <Link
                   href={link.href}
                   aria-current={active ? "page" : undefined}
+                  aria-keyshortcuts={link.key}
+                  title={`${link.label} (press ${link.key})`}
                   className={linkClass}
                 >
-                  <span className={keyClass}>{link.key}</span>
+                  <span
+                    className={keyClass}
+                    data-active={active || undefined}
+                    data-pressed={pressed === link.key || undefined}
+                  >
+                    {link.key}
+                  </span>
                   <span className={active ? activeLabelClass : undefined}>{link.label}</span>
                 </Link>
               </li>
@@ -79,7 +113,7 @@ export function Nav() {
             aria-label="Open navigation menu"
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
-            className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md border border-foreground/30 font-mono text-[11px] uppercase tracking-[0.12em] sm:hidden"
+            className="t-label inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-[4px] border border-foreground/30 sm:hidden"
           >
             Menu
           </button>

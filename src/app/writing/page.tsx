@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Writing · Dev Dalia",
+  title: "Writing",
   description: "Blog posts about AI engineering, TypeScript, and building with LLMs.",
 };
 
@@ -12,33 +12,33 @@ export default async function WritingPage() {
   const posts = await getContentList("writing");
 
   return (
-    <div className="max-w-3xl mx-auto px-6 pt-12 pb-20">
+    <div className="mx-auto max-w-[1100px] px-6 pt-10 pb-20 sm:px-10">
         <SectionHeader label="Writing" />
 
         {posts.length === 0 ? (
-          <p className="text-[15px] text-muted-foreground">
+          <p className="t-body text-muted-foreground">
             No posts yet. Check back soon.
           </p>
         ) : (
-          <ul className="space-y-0">
+          <ul className="max-w-3xl">
             {posts.map((post) => (
               <li key={post.slug} className="border-b border-border">
                 <Link
                   href={`/writing/${post.slug}`}
                   className="block py-5 group"
                 >
-                  <span className="text-[15px] font-medium text-foreground/90 group-hover:text-foreground transition-colors block mb-1">
+                  <span className="t-title block mb-2 text-foreground link-quiet">
                     {post.title}
                   </span>
-                  <span className="text-[12px] font-mono text-muted-foreground/50 block mb-2">
+                  <span className="t-mono text-muted-foreground block mb-2">
                     {new Date(post.date).toLocaleDateString("en-US", { month: "short", year: "numeric" })}
                     {post.tags && post.tags.length > 0 && (
-                      <span className="ml-3 text-muted-foreground/40">
+                      <span className="ml-3 text-muted-foreground">
                         {post.tags.join(", ")}
                       </span>
                     )}
                   </span>
-                  <span className="text-[14px] text-muted-foreground block">
+                  <span className="t-body text-muted-foreground block">
                     {post.description}
                   </span>
                 </Link>
