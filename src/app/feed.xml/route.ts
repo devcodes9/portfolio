@@ -23,7 +23,7 @@ export async function GET() {
   <channel>
     <title>Dev Dalia</title>
     <link>${BASE_URL}</link>
-    <description>AI engineer. I build things with LLMs and write about what I learn.</description>
+    <description>AI product engineer. I build things with LLMs and write about what I learn.</description>
     <language>en</language>
     <atom:link href="${BASE_URL}/feed.xml" rel="self" type="application/rss+xml" />
     ${items}

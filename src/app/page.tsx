@@ -3,75 +3,104 @@ import { Hero } from "@/components/hero";
 import { Experience } from "@/components/experience";
 import { Projects } from "@/components/projects";
 import { Hackathons } from "@/components/hackathons";
+import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
 import { SectionHeader } from "@/components/section-header";
 import { JsonLd } from "@/components/json-ld";
 import { homepageGraph } from "@/lib/structured-data";
+import { siteConfig } from "@/lib/config";
+import { repos } from "@/data/oss";
 import Link from "next/link";
+
+const ossLink =
+  "text-foreground link-line";
 
 export default async function Home() {
   const allPosts = await getContentList("writing");
   // Hide WIP drafts from the public list. Stubs stay in content/writing/
   // and become visible once their frontmatter status flips to "shipped".
   const posts = allPosts.filter((p) => p.status !== "wip");
+  const totalPRs = repos.reduce((sum, r) => sum + r.prs.length, 0);
 
   return (
     <div className="mx-auto max-w-[1100px] px-6 sm:px-10">
       <JsonLd data={homepageGraph()} />
       <Hero />
 
-      <SectionHeader label="Experience" />
-      <Experience />
+      <div>
+        <SectionHeader label="Experience" />
+        <Experience compact />
+      </div>
 
-      <SectionHeader label="Projects" />
-      <Projects />
+      <div>
+        <SectionHeader label="Projects" />
+        <Projects limit={3} />
+      </div>
 
-      <SectionHeader label="Writing" />
-      <section className="pb-18">
-        <ul className="divide-y divide-border">
-          {posts.map((post, index) => (
-            <li key={post.slug} className="grid grid-cols-[36px_1fr] gap-4 py-4">
-              <span className="pt-0.5 text-[13px] font-mono text-muted-foreground">
-                {String(index + 1).padStart(2, "0")}.
-              </span>
-              <Link href={`/writing/${post.slug}`} className="group block">
-                <p className="text-[15px] font-medium text-foreground group-hover:text-[var(--accent-warm)]">
-                  {post.title}
-                </p>
-                <p className="mt-1 text-[13px] text-muted-foreground">{post.description}</p>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <div>
+        <SectionHeader label="Writing" />
+        <section className="pb-18">
+          <ul>
+            {posts.map((post) => (
+              <li key={post.slug} className="border-b border-border">
+                <Link href={`/writing/${post.slug}`} className="group block py-5">
+                  <p className="t-title text-foreground link-quiet">
+                    {post.title}
+                  </p>
+                  <p className="t-body mt-2 max-w-[68ch] text-muted-foreground">
+                    {post.description}
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
 
-      <SectionHeader label="Hackathons" />
-      <Hackathons />
-
-      <SectionHeader label="Open Source" />
-      <section className="pb-18">
-        <p className="text-[15px] leading-[1.6] text-foreground/85">
-          Merged contributions in{" "}
-          <a className="border-b border-border hover:text-[var(--accent-warm)]" href="https://github.com/growthbook/growthbook" target="_blank" rel="noopener noreferrer">growthbook</a>{" "}
-          (yc w20),{" "}
-          <a className="border-b border-border hover:text-[var(--accent-warm)]" href="https://github.com/formbricks/formbricks" target="_blank" rel="noopener noreferrer">formbricks</a>,
-          {" "}and{" "}
-          <a className="border-b border-border hover:text-[var(--accent-warm)]" href="https://github.com/usertour/usertour" target="_blank" rel="noopener noreferrer">usertour</a>.
-        </p>
-      </section>
-
-      <section className="border-t border-border pt-8 pb-20">
-        <p className="text-[15px] leading-[1.6] text-foreground/85">
-          I love meeting other cool people. Working on something? Hiring? Want a collaborator? Just curious? Or want to chat?{" "}
-          <a
-            href="https://cal.com/devdalia/30min"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-foreground underline underline-offset-[3px] decoration-[var(--accent-warm)] hover:text-[var(--accent-warm)]"
+      <div>
+        <SectionHeader label="Open Source" count={`${totalPRs} merged PRs`} />
+        <section className="pb-18">
+          <p className="t-lead max-w-[68ch] text-foreground/85">
+            Merged pull requests in{" "}
+            <a className={ossLink} href="https://github.com/growthbook/growthbook" target="_blank" rel="noopener noreferrer">GrowthBook</a>{" "}
+            (YC W20),{" "}
+            <a className={ossLink} href="https://github.com/ToolJet/ToolJet" target="_blank" rel="noopener noreferrer">ToolJet</a>,{" "}
+            <a className={ossLink} href="https://github.com/formbricks/formbricks" target="_blank" rel="noopener noreferrer">Formbricks</a>{" "}
+            and{" "}
+            <a className={ossLink} href="https://github.com/usertour/usertour" target="_blank" rel="noopener noreferrer">Usertour</a>
+            . I also maintain{" "}
+            <a className={ossLink} href="https://github.com/devcodes9/agsearch" target="_blank" rel="noopener noreferrer">agsearch</a>
+            .
+          </p>
+          <Link
+            href="/oss"
+            className="t-label mt-5 inline-flex min-h-11 items-center text-foreground link-line"
           >
-            Hop on a call ↗
-          </a>
-          .
+            See every pull request<ArrowRightIcon className="arrow" />
+          </Link>
+        </section>
+      </div>
+
+      <div>
+        <SectionHeader label="Hackathons" />
+        <Hackathons />
+      </div>
+
+      <section className="border-t-2 border-foreground pt-12 pb-24 sm:pt-16">
+        <h2 className="t-display-2 max-w-[16ch] text-balance">
+          Let&apos;s talk.
+        </h2>
+        <p className="t-lead mt-5 max-w-[56ch] text-foreground/85">
+          I love meeting other cool people. Working on something? Hiring? Want a collaborator?
+          Just curious? Or want to chat?
         </p>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <a href={siteConfig.calendar} target="_blank" rel="noopener noreferrer" className="btn btn-solid">
+            Book a call<ArrowUpRightIcon className="arrow" />
+          </a>
+          <a href={`mailto:${siteConfig.social.email}`} className="btn btn-line">
+            Email me
+          </a>
+        </div>
       </section>
     </div>
   );

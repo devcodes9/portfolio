@@ -1,8 +1,8 @@
 export const siteConfig = {
   name: "Dev Dalia",
-  title: "Dev Dalia · AI Engineer",
+  title: "Dev Dalia · AI Product Engineer",
   description:
-    "Founding AI engineer building AI systems and full-stack SaaS: agent runtimes, retrieval, orchestration, observability, auth + payment infra, security.",
+    "AI product engineer. Founding AI engineer at BuildwayAI, building agent runtimes, retrieval, evals, and the product around them.",
   // Longer, keyword-grounded description for search + LLM retrieval. Names the
   // concrete things a query might match on (employer, stack, location) without
   // turning into keyword soup.
@@ -11,6 +11,7 @@ export const siteConfig = {
   keywords: [
     "Dev Dalia",
     "AI Engineer",
+    "AI Product Engineer",
     "Founding AI Engineer",
     "BuildwayAI",
     "Alawyer",
@@ -26,10 +27,13 @@ export const siteConfig = {
     "India",
   ],
   url: "https://dev-dalia.com",
+  resume: "https://dev-dalia-docs.s3.ap-south-1.amazonaws.com/DEV_DALIA_Resume.pdf",
+  calendar: "https://cal.com/devdalia/30min",
   social: {
     github: "https://github.com/devcodes9",
     linkedin: "https://linkedin.com/in/devdalia",
     x: "https://x.com/devcodes9",
+    discord: "https://discord.com/users/690978747347894383",
     email: "devdalia9@gmail.com",
   },
   author: {

@@ -41,7 +41,7 @@ export function Mermaid({ chart }: { chart: string }) {
 
   if (error) {
     return (
-      <pre className="text-[13px] font-mono rounded-md border border-destructive/40 bg-destructive/5 text-destructive overflow-x-auto my-6 p-4">
+      <pre className="font-mono t-small rounded-[4px] border border-destructive/40 bg-destructive/5 text-destructive overflow-x-auto my-6 p-4">
         Diagram error: {error}
         {"\n\n"}
         {chart}

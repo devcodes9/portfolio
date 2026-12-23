@@ -3,6 +3,7 @@ import { siteConfig } from "@/lib/config";
 import { experience } from "@/data/experience";
 import { projects } from "@/data/projects";
 import { repos } from "@/data/oss";
+import { education, toolGroups } from "@/data/background";
 
 // Serves /llms.txt — a clean Markdown digest of the site for LLMs and answer
 // engines (the llmstxt.org convention). Generated from the same data the UI
@@ -55,12 +56,21 @@ ${siteConfig.author.name} is a ${siteConfig.author.role.toLowerCase()} at ${site
 - Website: ${BASE_URL}
 - GitHub: ${siteConfig.social.github}
 - LinkedIn: ${siteConfig.social.linkedin}
+- Discord: ${siteConfig.social.discord}
 - X/Twitter: ${siteConfig.social.x}
 - Email: ${siteConfig.social.email}
 
 ## Experience
 
 ${experienceLines}
+
+## Education
+
+- ${education.degree}, ${education.school} (${education.short}), ${education.period}, ${education.grade}. ${education.note}
+
+## Tools
+
+${toolGroups.map((g) => `- **${g.label}:** ${g.items.join(", ")}`).join("\n")}
 
 ## Projects
 

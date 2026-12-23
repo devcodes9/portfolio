@@ -1,6 +1,7 @@
 export const repos = [
   {
     name: "growthbook/growthbook",
+    label: "GrowthBook",
     description: "Open Source Feature Flags, Experimentation, and Product Analytics",
     stars: "7.4k",
     prs: [
@@ -13,6 +14,7 @@ export const repos = [
   },
   {
     name: "formbricks/formbricks",
+    label: "Formbricks",
     description: "Open Source Survey & Experience Management",
     stars: "12k",
     prs: [
@@ -22,6 +24,7 @@ export const repos = [
   },
   {
     name: "usertour/usertour",
+    label: "Usertour",
     description: "Open Source User Onboarding Platform",
     stars: "1.9k",
     prs: [
@@ -30,6 +33,16 @@ export const repos = [
       { title: "enhancement: target environment support", number: 33, url: "https://github.com/usertour/usertour/pull/33", type: "feature" as const },
       { title: "feat: height configuration", number: 43, url: "https://github.com/usertour/usertour/pull/43", type: "feature" as const },
       { title: "fix: server hot reload", number: 50, url: "https://github.com/usertour/usertour/pull/50", type: "fix" as const },
+    ],
+  },
+  {
+    name: "ToolJet/ToolJet",
+    label: "ToolJet",
+    description: "Open Source Low-Code Platform for Business Applications",
+    stars: "41k",
+    prs: [
+      { title: "feat: add debounce to user search group input", number: 13004, url: "https://github.com/ToolJet/ToolJet/pull/13004", type: "feature" as const },
+      { title: "fix: empty state flash when searching users in groups", number: 12918, url: "https://github.com/ToolJet/ToolJet/pull/12918", type: "fix" as const },
     ],
   },
 ];

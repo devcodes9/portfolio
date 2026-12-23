@@ -6,7 +6,7 @@ export const mdxComponents: MDXComponents = {
   h1: ({ children, id }) => (
     <h1
       id={id}
-      className="group scroll-mt-16 text-[32px] font-semibold tracking-[-0.02em] mt-12 mb-4 first:mt-0"
+      className="t-title group mt-12 mb-4 first:mt-0"
     >
       {children}
     </h1>
@@ -14,18 +14,18 @@ export const mdxComponents: MDXComponents = {
   h2: ({ children, id }) => (
     <h2
       id={id}
-      className="group scroll-mt-16 text-[24px] font-semibold tracking-[-0.01em] mt-10 mb-3"
+      className="t-subhead group mt-10 mb-3"
     >
       {children}
     </h2>
   ),
   h3: ({ children, id }) => (
-    <h3 id={id} className="group scroll-mt-16 text-[18px] font-semibold mt-8 mb-2">
+    <h3 id={id} className="t-heading group mt-8 mb-2">
       {children}
     </h3>
   ),
   p: ({ children }) => (
-    <p className="text-[15px] text-muted-foreground leading-[1.7] mb-5">
+    <p className="t-body text-muted-foreground mb-5">
       {children}
     </p>
   ),
@@ -48,7 +48,7 @@ export const mdxComponents: MDXComponents = {
       return (
         <a
           href={href}
-          className="text-foreground underline decoration-border hover:decoration-foreground transition-colors"
+          className="text-foreground link-line"
         >
           {children}
         </a>
@@ -61,25 +61,25 @@ export const mdxComponents: MDXComponents = {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-foreground underline decoration-border hover:decoration-foreground transition-colors"
+          className="text-foreground link-line"
         >
           {children}
         </a>
       );
     }
     return (
-      <Link href={href || "#"} className="text-foreground underline decoration-border hover:decoration-foreground transition-colors">
+      <Link href={href || "#"} className="text-foreground link-line">
         {children}
       </Link>
     );
   },
   ul: ({ children }) => (
-    <ul className="text-[15px] text-muted-foreground leading-[1.7] mb-5 pl-5 list-disc space-y-1.5">
+    <ul className="t-body text-muted-foreground mb-5 pl-5 list-disc space-y-1.5">
       {children}
     </ul>
   ),
   ol: ({ children }) => (
-    <ol className="text-[15px] text-muted-foreground leading-[1.7] mb-5 pl-5 list-decimal space-y-1.5">
+    <ol className="t-body text-muted-foreground mb-5 pl-5 list-decimal space-y-1.5">
       {children}
     </ol>
   ),
@@ -94,14 +94,14 @@ export const mdxComponents: MDXComponents = {
     const isBlock = typeof children === "object";
     if (isBlock) return <code {...props}>{children}</code>;
     return (
-      <code className="text-[14px] font-mono bg-muted px-1.5 py-0.5 rounded text-foreground">
+      <code className="font-mono t-small bg-muted px-1.5 py-0.5 rounded-[4px] text-foreground">
         {children}
       </code>
     );
   },
   pre: ({ children, ...props }) => (
     <pre
-      className="text-[14px] font-mono rounded-md border border-border overflow-x-auto mb-5 p-4"
+      className="font-mono t-small rounded-[4px] border border-border overflow-x-auto mb-5 p-4"
       {...props}
     >
       {children}
@@ -118,18 +118,18 @@ export const mdxComponents: MDXComponents = {
       alt={alt || ""}
       loading="lazy"
       decoding="async"
-      className="rounded-lg border border-border my-6 w-full"
+      className="rounded-[4px] border border-border my-6 w-full"
     />
   ),
   figure: ({ children }) => <figure className="my-6">{children}</figure>,
   figcaption: ({ children }) => (
-    <figcaption className="text-[13px] text-muted-foreground text-center mt-2">
+    <figcaption className="t-small text-muted-foreground text-center mt-2">
       {children}
     </figcaption>
   ),
   table: ({ children }) => (
     <div className="my-6 overflow-x-auto">
-      <table className="w-full text-[14px] border-collapse">{children}</table>
+      <table className="t-small w-full border-collapse">{children}</table>
     </div>
   ),
   thead: ({ children }) => <thead>{children}</thead>,
@@ -143,7 +143,7 @@ export const mdxComponents: MDXComponents = {
     </th>
   ),
   td: ({ children }) => (
-    <td className="text-muted-foreground py-2 pr-4 align-top leading-[1.6]">
+    <td className="text-muted-foreground py-2 pr-4 align-top">
       {children}
     </td>
   ),

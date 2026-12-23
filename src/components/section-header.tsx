@@ -5,12 +5,12 @@ type SectionHeaderProps = {
 
 export function SectionHeader({ label, count }: SectionHeaderProps) {
   return (
-    <h2 className="mb-7 flex items-center justify-between border-b border-foreground pb-2 text-[11px] font-medium uppercase tracking-[0.18em]">
+    <h2 className="t-section section-header sticky top-[var(--nav-h)] z-30 mb-5 flex items-baseline justify-between border-b border-foreground pt-3 pb-2">
       <span>
-        <span className="text-[var(--accent-warm)]">/ </span>
+        <span className="text-muted-foreground">/ </span>
         {label}
       </span>
-      {count && <span className="text-muted-foreground">{count}</span>}
+      {count && <span className="t-label text-muted-foreground">{count}</span>}
     </h2>
   );
 }

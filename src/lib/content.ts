@@ -143,6 +143,7 @@ export async function getContentBySlug(directory: string, slug: string) {
 
   const raw = fs.readFileSync(filePath, "utf-8");
   const { data, content: rawContent } = matter(raw);
+  if (data.published === false) return null;
 
   const { content } = await compileMDX({
     source: rawContent,
@@ -187,6 +188,7 @@ export function getContentFrontmatter(
   if (!fs.existsSync(filePath)) return null;
   const raw = fs.readFileSync(filePath, "utf-8");
   const { data } = matter(raw);
+  if (data.published === false) return null;
   return data as ContentItem;
 }
 
@@ -196,5 +198,6 @@ export function getContentSlugs(directory: string): string[] {
   return fs
     .readdirSync(dir)
     .filter((f) => f.endsWith(".mdx"))
+    .filter((f) => matter(fs.readFileSync(path.join(dir, f), "utf-8")).data.published !== false)
     .map((f) => f.replace(/\.mdx$/, ""));
 }
