@@ -21,7 +21,7 @@ export function Hero() {
             <span className="block">Dev Dalia.</span>
           </h1>
           <p className="t-label mt-6 text-muted-foreground">
-            AI product engineer · Remote, Europe
+            AI software engineer · Remote, Europe
           </p>
           <p className="t-lead mt-7 max-w-[600px] text-foreground/85 text-pretty">
             I build AI products end to end: the agent, the retrieval behind it, the evals that show it

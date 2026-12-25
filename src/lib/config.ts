@@ -1,18 +1,17 @@
 export const siteConfig = {
   name: "Dev Dalia",
-  title: "Dev Dalia · AI Product Engineer",
+  title: "Dev Dalia · AI Software Engineer",
   description:
-    "AI product engineer. Founding AI engineer at BuildwayAI, building agent runtimes, retrieval, evals, and the product around them.",
+    "AI software engineer at BuildwayAI, building agent runtimes, retrieval, evals, and the product around them.",
   // Longer, keyword-grounded description for search + LLM retrieval. Names the
   // concrete things a query might match on (employer, stack, location) without
   // turning into keyword soup.
   tagline:
-    "Dev Dalia is a founding AI engineer at BuildwayAI, building Alawyer, an AI legal research platform. He works with Claude, the Model Context Protocol (MCP), TypeScript, and Next.js, and writes about AI engineering. Based in Surat, India.",
+    "Dev Dalia is an AI software engineer at BuildwayAI, building Alawyer, an AI legal research platform. He works with Claude, the Model Context Protocol (MCP), TypeScript, and Next.js, and writes about AI engineering. Based in Surat, India.",
   keywords: [
     "Dev Dalia",
     "AI Engineer",
-    "AI Product Engineer",
-    "Founding AI Engineer",
+    "AI Software Engineer",
     "BuildwayAI",
     "Alawyer",
     "Claude Agent SDK",
@@ -38,7 +37,7 @@ export const siteConfig = {
   },
   author: {
     name: "Dev Samir Dalia",
-    role: "Founding AI Engineer",
+    role: "AI Software Engineer",
     company: "BuildwayAI",
   },
 };

@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "AI product engineer at BuildwayAI. B.Tech from PDEU. Building with TypeScript, Next.js, and Claude.",
+    "AI software engineer at BuildwayAI. B.Tech from PDEU. Building with TypeScript, Next.js, and Claude.",
 };
 
 export default function AboutPage() {
@@ -15,7 +15,7 @@ export default function AboutPage() {
     <div className="mx-auto max-w-[1100px] px-6 pt-10 pb-20 sm:px-10">
       <div className="t-body max-w-3xl space-y-4 pb-12 pt-4 text-foreground/85">
         <p>
-          I&apos;m Dev Dalia, an AI product engineer based in Surat, India.
+          I&apos;m Dev Dalia, an AI software engineer based in Surat, India.
           I work remotely with{" "}
           <a
             href="https://buildway.ai/"

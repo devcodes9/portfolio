@@ -60,7 +60,7 @@ export function personSchema() {
     knowsAbout: KNOWS_ABOUT,
     hasOccupation: {
       "@type": "Occupation",
-      name: "AI Engineer",
+      name: "AI Software Engineer",
       occupationLocation: { "@type": "Country", name: "India" },
     },
     knowsLanguage: ["en", "gu"],

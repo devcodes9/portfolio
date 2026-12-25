@@ -14,12 +14,12 @@ export type ExperienceEntry = {
 export const experience: ExperienceEntry[] = [
   {
     company: "BuildwayAI",
-    role: "Founding AI Engineer",
+    role: "AI Software Engineer",
     period: "Aug 2025 - Present",
     type: "Full-time",
     location: "Remote · Austria",
     summary: "Building Alawyer.ai, an AI legal research platform for Europe.",
-    impact: "Built the agent runtime on Claude Agent SDK inside E2B sandboxes; a warm pool and snapshot wake-up cut start time from 15s+ to about 2s. Built the evaluation harness that took right answers on a professional exam from 65% to 84%, and answers that cite a source from 20% to 95%. Moved 530K rows of legal text from Weaviate to Postgres search, cutting slow searches from 8-120s to under 10s. Also worked on the Chrome extension, the MCP server and its ChatGPT, Claude and Copilot integrations, support for more countries, contract drafting, Stripe billing, auth and roles, and Langfuse and PostHog tracing.",
+    impact: "As a founding engineer, took core features from idea to production and led a small team. Built the agent runtime on Claude Agent SDK inside E2B sandboxes; a warm pool and snapshot wake-up cut start time from 15s+ to about 2s. Built the evaluation harness that helped raise right answers on a professional exam from 65% to 84%, and answers that cite a source from 20% to 95%. Moved 530K rows of legal text from Weaviate to Postgres search, cutting slow searches from 8-120s to under 10s. Also worked on the Chrome extension, the MCP server and its ChatGPT, Claude and Copilot integrations, support for more countries, contract drafting, Stripe billing, auth and roles, and Langfuse and PostHog tracing.",
     url: "https://buildway.ai/",
   },
   {
