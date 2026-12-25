@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Dev Dalia, AI product engineer";
+export const alt = "Dev Dalia, AI software engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -55,7 +55,7 @@ export default function Image() {
               fontWeight: 500,
             }}
           >
-            AI product engineer
+            AI software engineer
           </div>
         </div>
 

@@ -18,7 +18,7 @@ export function About() {
             <ScrollReveal delay={150}>
               <p>
                 I&apos;m a software engineer specializing in AI-powered applications.
-                Currently serving as the Founding AI Engineer at{" "}
+                Currently serving as an AI Software Engineer at{" "}
                 <span className="text-foreground font-normal">BuildwayAI</span>, where I
                 architect and build Alawyer — an AI legal research platform serving
                 the Austrian market.

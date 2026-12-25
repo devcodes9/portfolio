@@ -49,7 +49,7 @@ export async function GET() {
 
 > ${siteConfig.tagline}
 
-${siteConfig.author.name} is a ${siteConfig.author.role.toLowerCase()} at ${siteConfig.author.company}. This file summarizes his work, writing, and background for language models and answer engines.
+${siteConfig.author.name} is an ${siteConfig.author.role} at ${siteConfig.author.company}. This file summarizes his work, writing, and background for language models and answer engines.
 
 ## Contact
 
