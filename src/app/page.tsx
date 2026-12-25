@@ -67,8 +67,6 @@ export default async function Home() {
             <a className={ossLink} href="https://github.com/formbricks/formbricks" target="_blank" rel="noopener noreferrer">Formbricks</a>{" "}
             and{" "}
             <a className={ossLink} href="https://github.com/usertour/usertour" target="_blank" rel="noopener noreferrer">Usertour</a>
-            . I also maintain{" "}
-            <a className={ossLink} href="https://github.com/devcodes9/agsearch" target="_blank" rel="noopener noreferrer">agsearch</a>
             .
           </p>
           <Link
