@@ -1,0 +1,89 @@
+---
+title: "I Built a Software Factory, Then I Had to Pause It"
+date: "2026-12-24"
+description: "My agents could turn a bug report into a draft PR without me. Then almost everything they made was waiting for me."
+tags: ["ai-engineering", "ai-agents", "workflow"]
+published: true
+---
+
+> lets pause we've got enough PRs right?
+
+I typed that on a Tuesday in December, to an agent, about a system I had been building for three months. It was working. It just made pull requests faster than I could deal with them.
+
+## The factory
+
+Some of my PRs kept following the same steps, mostly bug reports and small asks. Someone reports a bug, I paste it into Claude, it reproduces the bug, fixes it, takes screenshots, and opens a draft PR. It was only one part of my work, but it was the part that repeated. So in September I asked Claude to read my old sessions and turn that pattern into a skill. My words were "our own little software factory".
+
+The first version was simple. I gave it issues, it gave me draft PRs. Every PR needed proof, a before and an after, so the fix could be reviewed from the description. Getting agents to bring real proof is a story of its own, so I'll probably write a separate post on that.
+
+Until December, I still picked the issues and started every run myself. Then I automated that part too. When someone reported a problem in chat, it became an issue, an agent picked it up, and a draft PR appeared. I didn't have to type anything.
+
+## My part of the job
+
+For the straightforward ones, this was great. I opened the draft, looked at the proof, asked my questions, and finalized it.
+
+The questions were mostly the same. Did you test the real flow? Is this the root cause, or just where it showed up? What happens on other screen sizes? Why didn't we do it in the same PR? A lot of what changed between the draft and the merged version came from asking things like that.
+
+While one agent was working on my questions, I could open the next draft. So many things could move in parallel.
+
+It was really great to see even medium-sized work show up as a draft PR. Checking the proof and then reshaping it felt faster than starting from nothing. I never measured it, so I don't have a percentage for you.
+
+## The part where I got lost
+
+About a week after I automated the start, I wrote:
+
+> i m really confused on what is building currently using factory or what would be picked
+
+I had a dashboard, with a screen for each kind of thing. I used the reviews screen and sometimes the drafts. The others had too much on them.
+
+![My dashboard with mock data. The sidebar has eight screens: Inbox, Priorities, Drafts, Slack, Waiting, Reviews, Factory and Done. The Factory screen is open, with columns for Queued, Tracing, Building, Review and Landed, and a Work as me button at the top.](/media/factory-board-before.png)
+
+*My dashboard, with mock data. The columns say where the work is. What I had to do was mostly in the small grey text.*
+
+I had also added a button called "Work as me". The idea was a mini me: press play, and it looks at everything open, picks what I would pick, and moves it forward like I would. It ran twice. My review was "haven't seen anything fruitful, not even 10%". The factory and the open PRs already had their own agents, so there was very little left for it to pick up. What was left was mostly decisions, and those were mine.
+
+Then came the pause. The next day I was still saying no to new work, because we already had too many PRs to take care of.
+
+## Waiting on you
+
+A few days later I compared my setup with a product that does something similar. The most useful thing in it was a label: "Waiting on you".
+
+My board said Queued, Tracing, Review. It looked like work was moving. When we checked, nearly every active item was waiting for me.
+
+![The same dashboard and issues with a new first column called Waiting on you. Twelve issues are in it. Only two are still with an agent, one under Tracing and one under Building. The top says the factory is paused because of enough open PRs.](/media/factory-board-after.png)
+
+*The same mock issues, with a column for what needs me.*
+
+Not all of it was important. Some were finished fixes that only needed a look and a click. Others had real questions for me. I had also pushed bigger features through the factory, often past the size limit I had set for it, and those came with more product decisions. I'm not sure how much of the pile came from that.
+
+So we made "Waiting on you" a real field, and swapped the manual pause for a limit. If too many PRs need me, the factory stops picking up new issues. When I clear some, it starts again.
+
+It lasted about a day.
+
+The dashboard now said the factory was holding, and listed the PRs that were "stuck" on me. I looked at it and wrote:
+
+> it shouldnt be like that i feel its just at that point of time its not that important right?
+
+A PR I haven't opened isn't always stuck. Sometimes other things matter more that day. So we dropped the limit. In the last version, only urgent and important issues started by themselves. Everything else sat in a list called "Not now" until I pressed Start.
+
+## Others got stuck too
+
+Tejas Kumar stopped his factory this month and [wrote about why](https://tej.as/blog/ai-software-factories-were-a-mistake). He had 70 tickets in progress, and 65 of them hadn't been touched for 10 days or more. He says factories fail "at the point where the agents need a person, or at least mine did".
+
+Dex Horthy's team went further and stopped reading the code. In [Why Software Factories Fail](https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/wsff.md) he says that after a few months they decided it was easier to rewrite from scratch.
+
+I didn't read all the code either. I reviewed the product and architecture decisions, the outcome, and whether the proof really showed it worked. But what made me pause was much closer to Tejas's problem: the work was there, and it was waiting for one person.
+
+## Where it is now
+
+It's on pause right now. Sometimes I resume it.
+
+Maybe I'll keep the automatic part paused and go back to what worked: I pick the issues, the factory builds them, and I check the proof and ask my questions.
+
+There is a lot I can improve in it. I want to revisit the whole agent setup, not just add another rule about what starts when.
+
+But I don't want to pick issues by hand forever. When "Work as me" failed, the agent suggested removing the button. I typed:
+
+> i dont want it to be removed, i want it to be fixed
+
+I still want that. A mini version of me that picks what I would pick and asks what I would ask. That's the goal, and I'm not there yet.
