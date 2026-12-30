@@ -126,7 +126,7 @@ export default function AboutPage() {
             <li>
               <a
                 className="relative inline-flex items-center text-foreground link-line before:absolute before:inset-x-0 before:-inset-y-[14px] before:content-['']"
-                href="https://dev-dalia-docs.s3.ap-south-1.amazonaws.com/DEV_DALIA_Resume.pdf"
+                href="/resume"
                 target="_blank"
                 rel="noopener noreferrer"
               >
