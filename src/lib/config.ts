@@ -26,7 +26,7 @@ export const siteConfig = {
     "India",
   ],
   url: "https://dev-dalia.com",
-  resume: "https://dev-dalia-docs.s3.ap-south-1.amazonaws.com/DEV_DALIA_Resume.pdf",
+  resume: "/resume",
   calendar: "https://cal.com/devdalia/30min",
   social: {
     github: "https://github.com/devcodes9",
